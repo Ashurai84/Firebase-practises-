@@ -1,0 +1,97 @@
+{
+  "rules": {
+    "passes": {
+```json
+{
+  "rules": {
+    "passes": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || auth.token.role == 'TC')",
+        ".write": "auth != null && auth.uid == $uid && (
+          (!data.exists() && newData.child('balance').isNumber() && newData.child('balance').val() <= 2000)
+          ||
+          (data.exists() && newData.child('balance').isNumber() && newData.child('balance').val() >= data.child('balance').val() && newData.child('balance').val() <= 2000)
+        )",
+        "balance": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000 && (!data.exists() || newData.val() >= data.val()) && auth != null && auth.uid == $uid"
+        },
+        "lastRecharge": {
+          ".validate": "newData.isString() && auth != null && auth.uid == $uid"
+        },
+        "wifiAccess": {
+      }
+    }
+  }
+}
+```
+
+## Set 2 — ITM WiFi Access
+```json
+{
+  "rules": {
+    "wifiAccess": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || auth.token.role == 'admin')",
+        ".write": "auth != null && (
+          (
+            auth.uid == $uid && !data.exists() && newData.hasChildren(['macAddress','validTill']) && newData.child('macAddress').isString() && newData.child('macAddress').val().matches('^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$') && newData.child('validTill').isNumber() && newData.child('validTill').val() >= 0 && newData.child('validTill').val() <= 30
+          )
+          ||
+          (
+            auth.token.role == 'admin' && data.exists() && newData.child('macAddress').val() == data.child('macAddress').val() && newData.child('validTill').isNumber() && newData.child('validTill').val() >= 0 && newData.child('validTill').val() <= 30
+          )
+        )",
+        "macAddress": {
+          ".validate": "newData.isString() && newData.val().matches('^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$')"
+        },
+        "validTill": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 30"
+        }
+      }
+    }
+  }
+}
+```
+
+## Set 3 — PS Booking
+```json
+{
+  "rules": {
+    "Bookings": {
+      "$slotId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (
+          (
+            !data.exists() && newData.child('uid').val() == auth.uid && newData.child('time').isNumber() && newData.child('weekNumber').isNumber() && (
+              !root.child('StudentBookings').child(auth.uid).child(newData.child('weekNumber').val()).child('count').exists()
+              || root.child('StudentBookings').child(auth.uid).child(newData.child('weekNumber').val()).child('count').val() < 2
+            )
+          )
+        )",
+        ".validate": "newData.hasChildren(['uid','time','weekNumber']) && newData.child('uid').isString() && newData.child('time').isNumber() && newData.child('weekNumber').isNumber()"
+      }
+    },
+    "StudentBookings": {
+      "$uid": {
+        "$weekNumber": {
+          "count": {
+            ".read": "auth != null && (auth.uid == $uid || auth.token.role == 'faculty')",
+            ".write": "auth != null && (
+              (
+                auth.uid == $uid && newData.isNumber() && (
+                  (!data.exists() && newData.val() == 1) || (data.exists() && newData.val() == data.val() + 1)
+                )
+              )
+              ||
+              (
+                auth.token.role == 'faculty' && data.exists() && newData.isNumber() && newData.val() == data.val() - 1
+              )
+            )"
+          }
+        }
+      }
+    }
+  }
+}
+```
+

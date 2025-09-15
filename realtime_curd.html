@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firebase Firestore Example</title>
+  <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+<div id="Firebaseui-auth-container"></div>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBEFHucNr3KKAA-2CnXpxc9L4qqOD3Jn1c",
+    authDomain: "practise-html-demo.firebaseapp.com",
+    projectId: "practise-html-demo",
+    storageBucket: "practise-html-demo.firebasestorage.app",
+    messagingSenderId: "80872624088",
+    appId: "1:80872624088:web:2b8df1eb9f8c79c0b7acad"
+  };
+
+
+
+
+
+
+
+
+
+
+
+  // Correct initialization
+  firebase.initializeApp(firebaseConfig);
+  let db = firebase.firestore();
+
+  async function fetchWithFilter() {
+    try {
+      let snapshot = await db
+        .collection("student")
+        .where("name", "<", "5")
+        .get();
+
+      if (!snapshot.empty) {
+        snapshot.forEach(doc => {
+          console.log(doc.data());
+        });
+      } else {
+        console.log("No matching documents found");
+      }
+    } catch (e) {
+      console.log(`Something went wrong: ${e}`);
+    }
+  }
+
+  function insertData(collection, id, name, age, gender) {
+    try {
+      // For Realtime Database, use firebase.database().ref()
+      firebase.database().ref(`${collection}/${id}`).set({
+        name,
+        age,
+        gender,
+        timestamp: firebase.database.ServerValue.TIMESTAMP
+      })
+      .then(() => {
+        console.log("Data inserted successfully");
+      })
+      .catch((error) => {
+        console.log(`Error inserting data: ${error}`);
+      });
+    } catch (e) {
+      console.log(`Error inserting data: ${e}`);
+    }
+  }
+
+ 
+  window.api={fetchWithFilter, insertData};
+</script>
+
+</body>
+</html>

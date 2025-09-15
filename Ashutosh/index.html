@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Login</title>
+
+    <link rel="stylesheet" href="https://www.gstatic.com/firebasejs/ui/6.1.0/firebase-ui-auth.css">
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/ui/6.1.0/firebase-ui-auth.js"></script>
+</head>
+<body>
+
+<div id="Firebaseui-auth-container"></div>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBEFHucNr3KKAA-2CnXpxc9L4qqOD3Jn1c",
+    authDomain: "practise-html-demo.firebaseapp.com",
+    projectId: "practise-html-demo",
+    storageBucket: "practise-html-demo.firebasestorage.app",
+    messagingSenderId: "80872624088",
+    appId: "1:80872624088:web:2b8df1eb9f8c79c0b7acad"
+  };
+
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+
+  // Initialize FirebaseUI
+  const ui = new firebaseui.auth.AuthUI(firebase.auth());
+
+  const uiConfig = {
+    signInSuccessUrl: './dashbaord.html',  
+    signInOptions: [
+      firebase.auth.GoogleAuthProvider.PROVIDER_ID,
+      firebase.auth.EmailAuthProvider.PROVIDER_ID
+    ]
+  };
+
+  ui.start('#Firebaseui-auth-container', uiConfig);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Firestore + Realtime DB Demo</title>
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-database-compat.js"></script>
+</head>
+<body>
+  <h2>Check Console for Logs</h2>
+  <script>
+    // ==================================
+    // 🔹 Firebase project configuration
+    // ==================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyBEFHucNr3KKAA-2CnXpxc9L4qqOD3Jn1c",
+      authDomain: "practise-html-demo.firebaseapp.com",
+      projectId: "practise-html-demo",
+      storageBucket: "practise-html-demo.appspot.com",
+      messagingSenderId: "80872624088",
+      appId: "1:80872624088:web:2b8df1eb9f8c79c0b7acad",
+      databaseURL: "https://practise-html-demo-default-rtdb.firebaseio.com" 
+    };
+
+    // Initialize Firebase app
+    firebase.initializeApp(firebaseConfig);
+
+    // ================================
+    // 🔹 Firestore Reference & CRUD
+    // ================================
+    const db = firebase.firestore();
+
+    // Create a new document
+    async function createDocuments(name, age) {
+      try {
+        let result = await db.collection("Elonstudents").add({ name, age });
+        console.log(`Firestore: Document created with ID: ${result.id}`);
+      } catch (error) {
+        console.error("Firestore Error (create):", error);
+      }
+    }
+
+    // Update document by ID
+    async function updateDocument(id, name, age) {
+      try {
+        await db.collection("Elonstudents").doc(id).update({ name, age });
+        console.log("Firestore: Document updated!");
+      } catch (err) {
+        console.error("Firestore Error (update):", err);
+      }
+    }
+
+    // Read all documents
+    async function readDocument() {
+      try {
+        let snapshot = await db.collection("Elonstudents").get();
+        snapshot.forEach(doc => {
+          console.log("Firestore:", doc.id, doc.data());
+        });
+      } catch (err) {
+        console.error("Firestore Error (read):", err);
+      }
+    }
+
+    // Query with filter
+    async function fetchwithfilter() {
+      try {
+        let snapshot = await db.collection("student")
+          .where("name", "<", "5")
+          .get();
+        snapshot.forEach(doc => {
+          console.log("Firestore Filtered:", doc.id, doc.data());
+        });
+      } catch (e) {
+        console.log(`Firestore Error (filter): ${e}`);
+      }
+    }
+
+    // ================================
+    // 🔹 Realtime Database Reference & CRUD
+    // ================================
+    const rtdb = firebase.database();
+
+    // Insert / Update data
+    function insertData(collectionName, documentId, name, age) {
+      return rtdb.ref(`${collectionName}/${documentId}`).set({
+        name,
+        age
+      })
+      .then(() => {
+        console.log(`Realtime DB: Data inserted at ${collectionName}/${documentId}`);
+      })
+      .catch(err => {
+        console.error("Realtime DB Error (insert):", err);
+      });
+    }
+
+    // Read data once
+    async function readUsingGet(collection) {
+      try {
+        let snapshot = await rtdb.ref(collection).get();
+        if (snapshot.exists()) {
+          let data = snapshot.val();
+          Object.keys(data).forEach(key => {
+            console.log("Realtime DB:", key, data[key]);
+          });
+        } else {
+          console.log("Realtime DB: No data found");
+        }
+      } catch (e) {
+        console.error("Realtime DB Error (read):", e);
+      }
+    }
+
+    // Listen for real-time updates
+    function listenRealtime(collection) {
+      rtdb.ref(collection).on("value", snapshot => {
+        if (snapshot.exists()) {
+          console.log("Realtime DB Live:", snapshot.val());
+        } else {
+          console.log("Realtime DB Live: No data found");
+        }
+      }, err => {
+        console.error("Realtime DB Error (listen):", err);
+      });
+    }
+
+    // ================================
+    // 🔹 Expose to window for DevTools
+    // ================================
+    window.api = { 
+      createDocuments, 
+      updateDocument, 
+      readDocument, 
+      fetchwithfilter, 
+      insertData, 
+      readUsingGet,
+      listenRealtime
+    };
+
+    console.log("✅ Ready. Use 'api' object in console to test functions.");
+  </script>
+</body>
+</html>

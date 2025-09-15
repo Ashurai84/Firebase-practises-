@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase  firestore example </title>
+    
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<div id="Firebaseui-auth-container"></div>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBEFHucNr3KKAA-2CnXpxc9L4qqOD3Jn1c",
+    authDomain: "practise-html-demo.firebaseapp.com",
+    projectId: "practise-html-demo",
+    storageBucket: "practise-html-demo.firebasestorage.app",
+    messagingSenderId: "80872624088",
+    appId: "1:80872624088:web:2b8df1eb9f8c79c0b7acad"
+  };
+
+
+  firebase.initializeApp(firebaseConfig);
+  let db =  firebase.firestore(); // Initialize Firestore
+
+  async function Createdocument(name , age ) {
+  try {
+
+  let result =  await db.collection("Itm_Students").add({
+      name,
+      age
+    }); 
+    if (result.id) {
+      alert("Document created successfully with ID: " + result.id);
+    } else {
+      alert("Document creation failed.");
+        
+    }
+
+    
+  } catch (error) {
+    console.error("Error creating document: ", error);
+    alert("Error creating document: " + error.message);
+
+    
+  }
+    
+  }
+</script>
+
+
+
+
+

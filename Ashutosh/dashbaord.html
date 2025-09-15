@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Login</title>
+
+    <link rel="stylesheet" href="https://www.gstatic.com/firebasejs/ui/6.1.0/firebase-ui-auth.css">
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/ui/6.1.0/firebase-ui-auth.js"></script>
+</head>
+<body>
+<div id="Firebaseui-auth-container"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const firebaseConfig = {
+    apiKey: "AIzaSyBEFHucNr3KKAA-2CnXpxc9L4qqOD3Jn1c",
+    authDomain: "practise-html-demo.firebaseapp.com",
+    projectId: "practise-html-demo",
+    storageBucket: "practise-html-demo.appspot.com", // fixed
+    messagingSenderId: "80872624088",
+    appId: "1:80872624088:web:2b8df1eb9f8c79c0b7acad"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+
+  firebase.auth().onAuthStateChanged(user => { // fixed typo
+    if (user) {
+      document.getElementById('user-mail').innerText = `Signed in as: ${user.email}`;
+      document.getElementById('sign-out').style.display = 'block';
+    } else {
+      document.getElementById('user-mail').innerText = 'Not signed in';
+      document.getElementById('sign-out').style.display = 'none';
+    }
+  });
+
+  document.getElementById('sign-out').addEventListener('click', () => {
+    firebase.auth().signOut().then(() => {
+      window.location.href = './index.html';
+    });
+  });
+
+  const ui = new firebaseui.auth.AuthUI(firebase.auth());
+  const uiConfig = {
+    signInSuccessUrl: './dashboard.html', // fixed
+    signInOptions: [
+      firebase.auth.GoogleAuthProvider.PROVIDER_ID,
+      firebase.auth.EmailAuthProvider.PROVIDER_ID
+    ]
+  };
+
+  ui.start('#firebaseui-auth-container', uiConfig); // fixed lowercase ID
+});
+</script>
+
+</script>
+
+<p> welcome to firebase login </p>
+<p> Please sign in to continue </p>
+<p> You can use Google or Email to sign in </p>
+<p> After signing in, you will be redirected to the dashboard </p>
+<p id="user-mail"></p>
+<button id="sign-out">Sign Out</button> 
+
+</body>
+</html>

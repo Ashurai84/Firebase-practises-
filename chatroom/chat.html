@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat App</title>
+
+
+  <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
+<script type="module" src="config.js"></script>
+<script type="module" src="function.js"></script>
+
+</head>
+<body>
+  <input type="text" id="user-name" placeholder="Enter your name">
+  <input type="text" id="user-msg" placeholder="Enter your message">
+  <button id="btn">Send</button>
+  <button onclick="deleteMessages()">Clear Chat</button>
+
+  <div id="messages"></div>
+
+
+  <script type="module">
+    import { addMessage, getMessage, deleteMessage, updateMessage } from './function.js';
+
+    import { firebaseConfig } from "./config.js";
+
+
+    document.getElementById("btn").addEventListener("click", () => {
+      const username = document.getElementById("user-name").value;
+      const message = document.getElementById("user-msg").value;
+      if (username && message) {
+        addMessage(username, message);
+        document.getElementById("user-msg").value = "";
+      }
+    });
+
+
+ 
+getMessage();
+
+    window.deleteMessage = deleteMessage;
+    window.updateMessage = updateMessage;
+    window.getMessage = getMessage;
+
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+
+{"rules": {
+    "read": "true",
+    "write": "auth != null && auth.uid == $uid",
+    "balance": {
+        "update": "auth != null && auth.uid == uid && input > data.val() && newData.val() > 500 && n.role!='TC' && balance>2000"
+    }
+}
+}
+
+
+
+
+
+
+

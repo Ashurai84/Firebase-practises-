@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashutosh</title>
+
+
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <h1>Welcome to Dashboard</h1>
+    <h2 id="user"></h2>  
+
+    <button onclick="goToChat()">Enter Chat</button>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBEFHucNr3KKAA-2CnXpxc9L4qqOD3Jn1c",
+            authDomain: "practise-html-demo.firebaseapp.com",
+            projectId: "practise-html-demo",
+            storageBucket: "practise-html-demo.firebasestorage.app",
+            messagingSenderId: "80872624088",
+            appId: "1:80872624088:web:2b8df1eb9f8c79c0b7acad"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+
+        const auth = firebase.auth();
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+                document.getElementById("user").innerText = "Welcome, " + user.email;
+            } else {
+                window.location = "../index.html";  
+            }
+        });
+
+        // ✅ Go to chat.html
+        function goToChat() {
+            window.location = "chat.html";
+        }
+    </script>
+</body>
+</html>

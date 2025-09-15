@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase  firestore example </title>
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-app-compat.js"></script>
+    <!-- firestore -->
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore-compat.js"></script>
+    <!-- realtime database -->
+    <script src="https://www.gstatic.com/firebasejs/10.0.0/firebase-database-compat.js"></script>
+
+</head>
+<body>
+
+<div id="Firebaseui-auth-container"></div>
+
+<script type="module">
+  const firebaseConfig = {
+    apiKey: "AIzaSyBEFHucNr3KKAA-2CnXpxc9L4qqOD3Jn1c",
+    authDomain: "practise-html-demo.firebaseapp.com",
+    projectId: "practise-html-demo",
+    storageBucket: "practise-html-demo.firebasestorage.app",
+    messagingSenderId: "80872624088",
+    appId: "1:80872624088:web:2b8df1eb9f8c79c0b7acad"
+  };
+
+
+        firebase.initializeApp(firebaseConfig)
+        const db = firebase.firestore()
+
+        async function createDocument(name,age) {
+            try{
+                const result = await db.collection("student").add({ name, age });
+                if(result){
+                    alert("DOcument inserted",result)
+                }
+                else{
+                    alert("something went wrong")
+                }
+            }
+            catch(error){
+                alert("something went wrong",error)
+            }
+        }
+
+        function updateDocument(id,name){
+            return firebase
+            .firestore()
+            .collection("student")
+            .doc(id)
+            .update({name})
+            .then(result=>console.log(`updated`))
+            .catch(err=>{console.log(`Error:`, err)})
+        }
+
+        function readSingleDocument(id){
+            return firebase
+            .firestore()
+            .collection("student")
+            .doc(id)
+            .get()
+            .then(result=>console.log(result.data()))
+            .catch(err=>{console.log(`Error:`, err)})
+        }
+
+        function readDocuments(){
+            return firebase
+            .firestore()
+            .collection("student")
+            .get()
+            .then(result=>console.log(result.data()))
+            .catch(err=>{console.log(`err`)})
+        }
+
+        function deleteDocument(id){
+            return firebase
+            .firestore()
+            .collection("student")
+            .doc(id)
+            .delete()
+            .then(() => console.log("Document deleted successfully"))
+            .catch(err => console.log("Delete error:", err));
+        }
+
+        // realtime --> ref , set , delete(we use ref to get the reference of the database)
+        function insertData(collection, id, name, age, gender) {
+            return firebase
+            .database()
+            .ref(`${collection}/${id}`)
+            .set({
+                name,
+                age,
+                gender,
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            })
+            .then(() => console.log("Data inserted successfully"))
+            .catch(err => console.log("Insert error:", err));
+        }
+
+        window.api = {updateDocument, createDocument, deleteDocument, readSingleDocument, readDocuments, insertData}
+    </script>
+</body>
+</html>
